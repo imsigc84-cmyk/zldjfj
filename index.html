@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>홍길동 ♥ 김봉자 결혼합니다</title>
+  <meta name="description" content="2027년 5월 15일 토요일 오후 1시, 파라다이스 웨딩. 저희 두 사람의 결혼식에 초대합니다.">
+  <meta name="theme-color" content="#FB7B52">
+
+  <!-- 카카오톡 미리보기: 배포 후 아래 og:image, og:url을 실제 주소(https://...)로 바꿔 주세요 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="홍길동 ♥ 김봉자 결혼합니다">
+  <meta property="og:description" content="2027년 5월 15일 토요일 오후 1시 · 파라다이스 웨딩">
+  <meta property="og:image" content="image/web/og.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="섹션 이동">
+  <ul>
+    <li><a href="#greeting">인사말</a></li>
+    <li><a href="#gallery">갤러리</a></li>
+    <li><a href="#video">영상</a></li>
+    <li><a href="#info">예식안내</a></li>
+    <li><a href="#gift">마음전하기</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- 1. 커버 -->
+  <header class="cover" id="cover">
+    <img src="image/web/01.jpg" alt="신랑 홍길동">
+    <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false">♪ 배경음악</button>
+    <div class="cover-text">
+      <h1 class="cover-names" id="coverNames"></h1>
+      <p class="cover-date" id="coverDate"></p>
+      <p class="cover-venue" id="coverVenue"></p>
+    </div>
+    <a class="scroll-hint" href="#greeting" aria-label="아래로 이동">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </header>
+
+  <!-- 2. 인사말 -->
+  <section class="section" id="greeting">
+    <div class="inner greeting reveal">
+      <p class="poem" id="poem"></p>
+      <p class="greeting-body" id="greetingBody"></p>
+      <div class="families" id="families"></div>
+    </div>
+  </section>
+
+  <!-- 3. 갤러리 -->
+  <section class="section alt" id="gallery">
+    <div class="inner wide">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Gallery</p>
+        <h2 class="sec-title">우리의 순간들</h2>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. 영상 -->
+  <section class="section" id="video">
+    <div class="inner">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Our Story</p>
+        <h2 class="sec-title">우리의 이야기</h2>
+      </div>
+      <div class="video-wrap reveal">
+        <video id="weddingVideo" controls playsinline preload="metadata" poster="video/poster.jpg">
+          <source src="video/wedding.mp4" type="video/mp4">
+          브라우저가 영상을 지원하지 않습니다.
+        </video>
+        <button class="play-big" id="playBig" type="button" aria-label="영상 재생">▶</button>
+      </div>
+      <p class="video-note reveal">재생 버튼을 누르면 음악과 함께 재생됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 5. 예식 안내 -->
+  <section class="section alt" id="info">
+    <div class="inner wide">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Location</p>
+        <h2 class="sec-title">예식 안내</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card reveal">
+          <p class="when" id="infoWhen"></p>
+          <p class="where" id="infoWhere"></p>
+          <p class="addr" id="infoAddr"></p>
+          <div class="transport" id="transport"></div>
+        </div>
+        <div class="map reveal" id="map" role="region" aria-label="예식장 지도"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 마음 전하실 곳 -->
+  <section class="section" id="gift">
+    <div class="inner">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">With Love</p>
+        <h2 class="sec-title">마음 전하실 곳</h2>
+        <p style="margin-top:12px;color:var(--text-muted);font-size:15px">참석이 어려우신 분들을 위해<br>계좌번호를 안내드립니다.</p>
+      </div>
+      <div class="reveal">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tab-groom" aria-selected="true" aria-controls="panel-groom" type="button">신랑측</button>
+          <button class="tab" role="tab" id="tab-bride" aria-selected="false" aria-controls="panel-bride" type="button">신부측</button>
+        </div>
+        <div class="panel" id="panel-groom" role="tabpanel" aria-labelledby="tab-groom"></div>
+        <div class="panel" id="panel-bride" role="tabpanel" aria-labelledby="tab-bride" hidden></div>
+        <div class="contact-list" id="contactList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 공유하기 -->
+  <section class="section alt share" id="share">
+    <div class="inner reveal">
+      <p class="sec-eyebrow">Share</p>
+      <h2 class="sec-title">청첩장 공유하기</h2>
+      <p style="margin-top:12px;color:var(--text-muted);font-size:15px">링크를 복사해서 소중한 분들께 전해 주세요.</p>
+      <div class="btns">
+        <button class="btn" id="copyLink" type="button">링크 복사하기</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="names" id="footerNames"></p>
+  <p>함께해 주셔서 감사합니다.</p>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 확대 보기">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="닫기">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="이전 사진">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="다음 사진">›</button>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
+<audio id="bgm" src="audio/bgm.mp3" loop preload="none"></audio>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
